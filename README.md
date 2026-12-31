@@ -1,21 +1,21 @@
-# 🚂 Honkai: Web Rail
+# Honkai: Web Rail
 
 Selamat datang di **Honkai: Web Rail**! Proyek ini adalah aplikasi web interaktif yang terinspirasi dari game populer Honkai: Star Rail. 
 
-## ✨ Fitur Utama
+## Fitur Utama
 
 - **Antarmuka Futuristik**: Desain UI/UX khas Honkai dengan nuansa _Dark Mode_ dan aksen _Gold/Blue_.
 - **Sistem Leaderboard**: Skrip Python (`build_leaderboard.py`) untuk memproses dan menampilkan peringkat pemain.
 - **Data Extractor**: Modul `extract.py` untuk mengambil/memproses data-data in-game.
 - **Auto Patching**: Dilengkapi dengan berbagai skrip _patching_ otomatis (seperti `patch_bugs.py`, `patch_ui.py`) untuk memudahkan pembaruan sistem dan antarmuka.
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript.
 - **Backend & Scripting**: Python (untuk ekstraksi data dan sistem pembaruan).
 - **Font**: Orbitron & Rajdhani dari Google Fonts untuk tampilan Sci-Fi yang autentik.
 
-## 🚀 Cara Menjalankan Proyek (Lokal)
+## Cara Menjalankan Proyek (Lokal)
 
 1. **Clone Repository**
    ```bash
@@ -36,7 +36,7 @@ Selamat datang di **Honkai: Web Rail**! Proyek ini adalah aplikasi web interakti
    http://localhost/honkairail/index.html
    ```
 
-## 📂 Struktur Folder Utama
+## Struktur Folder Utama
 
 - `index.html` - File utama untuk antarmuka web.
 - `extract.py` - Skrip untuk mengekstrak atau memperbarui aset/data.
@@ -44,10 +44,10 @@ Selamat datang di **Honkai: Web Rail**! Proyek ini adalah aplikasi web interakti
 - `patch_*.py` - Kumpulan skrip patching & autobuild untuk memudahkan pemeliharaan proyek.
 - `test.js` - Skrip JavaScript untuk logika web / testing.
 
-## 🤝 Kontribusi
+## Kontribusi
 
 Pull request selalu terbuka! Jika kamu ingin menambahkan fitur baru, memperbaiki _bug_, atau mempercantik _User Interface_, jangan ragu untuk membuat _fork_ dan mengirimkan PR.
 
-## 📜 Lisensi
+## Lisensi
 
 Proyek ini dibuat untuk tujuan hiburan dan pembelajaran. Segala aset yang berkaitan dengan Honkai: Star Rail adalah hak cipta dari HoYoverse (Cognosphere).
