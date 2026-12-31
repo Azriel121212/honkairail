@@ -584,6 +584,14 @@ document.getElementById('btn-admin-login').addEventListener('click', async () =>
 });
 
 window.signOut = (a) => firebaseSignOut(a);
+// Nama pemain berasal dari Firestore dan dikontrol pengguna lain.
+// Escape nama itu sebelum masuk ke innerHTML agar tidak menjadi XSS.
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
 window.loadLeaderboard = async () => {
     try {
         const q = query(collection(db, "playerSaves"), orderBy("highestCasualStage", "desc"), limit(10));
@@ -592,12 +600,12 @@ window.loadLeaderboard = async () => {
         let rank = 1;
         querySnapshot.forEach((doc) => {
             let data = doc.data();
-            let stg = data.highestCasualStage || 0;
+            let stg = Number(data.highestCasualStage) || 0;
             if (stg > 0) {
                 let color = rank===1?'#fbbf24':rank===2?'#94a3b8':rank===3?'#b45309':'#ccc';
                 let icon = rank===1?'&#x1F947;':rank===2?'&#x1F948;':rank===3?'&#x1F949;':`#${rank}`;
                 html += `<div style="display:flex;justify-content:space-between;background:rgba(255,255,255,0.05);padding:10px 15px;border-radius:8px;border-left:4px solid ${color};">
-                    <span style="color:${color};font-weight:bold;">${icon} ${data.playerName || 'Unknown'}</span>
+                    <span style="color:${color};font-weight:bold;">${icon} ${escapeHtml(data.playerName || 'Unknown')}</span>
                     <span style="color:#4ade80;">Stage ${stg}</span>
                 </div>`;
                 rank++;
